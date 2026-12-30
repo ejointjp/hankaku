@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HankakuのSparkleの更新情報。正本はこのファイルで、release/release.sh publishが
+     新しい版の<item>を下の目印の直後に差し込み、yuiami.jpへ上げてから書き戻す。手で編集しない。 -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Hankaku</title>
+    <link>https://yuiami.jp/downloads/hankaku/appcast.xml</link>
+    <description>Hankakuの更新情報</description>
+    <language>ja</language>
+    <!-- items -->
+    <item>
+      <title>1.2.5</title>
+      <pubDate>Sun, 06 Dec 2026 04:58:26 +0000</pubDate>
+      <sparkle:version>10</sparkle:version>
+      <sparkle:shortVersionString>1.2.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<ul>
+  <li>軽微な修正を行いました。</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://yuiami.jp/downloads/hankaku/Hankaku-1.2.5.dmg" type="application/octet-stream" sparkle:edSignature="ylUs4/pvif7Ca4Cdgkv1PcMeGiq6BaitpcqazslYemH7IR0ekSydppMIjOzRzypewiVC3w1Bcci3MAUmUHgrAw==" length="3203860" />
+    </item>
+    <item>
+      <title>1.2.4</title>
+      <pubDate>Tue, 24 Nov 2026 06:21:11 +0000</pubDate>
+      <sparkle:version>9</sparkle:version>
+      <sparkle:shortVersionString>1.2.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<ul>
+  <li>メニューから開いた設定画面が、ほかのアプリの後ろや、別のデスクトップに出ることがあったのを直しました。</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://yuiami.jp/downloads/hankaku/Hankaku-1.2.4.dmg" type="application/octet-stream" sparkle:edSignature="mhuR+JNZZj9DRasnoO+FOe5da/AFpbK64XX4eNqkONOJFCZsFiTuUu9jqxNrC6Piw58sDwRxSba3QYTjn3TdBw==" length="3124754" />
+    </item>
+    <item>
+      <title>1.2.3</title>
+      <pubDate>Tue, 24 Nov 2026 05:12:12 +0000</pubDate>
+      <sparkle:version>8</sparkle:version>
+      <sparkle:shortVersionString>1.2.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<ul>
+  <li>矢印やTabなどで変換を操作してからReturnを押したあとに、Spaceを押しても変換されないことがあったのを直しました。</li>
+  <li>長い文の入力中にEscを2回押したあとに、Spaceを押しても変換されないことがあったのを直しました。</li>
+  <li>「。」や、「iPhone」のように大文字を含む語を入力してSpaceとReturnを押したあとに、Spaceで全角スペースが入ることがあったのを直しました。</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://yuiami.jp/downloads/hankaku/Hankaku-1.2.3.dmg" type="application/octet-stream" sparkle:edSignature="A+s63t8+zCOIJIiLZAxNafWOttdRI2jsTEPzbccyU8k5fRlkmiMcpdOMTk7I+HHJH1TGj+pz/1x0039Yy0yMAg==" length="3126480" />
+    </item>
+    <item>
+      <title>1.2.2</title>
+      <pubDate>Tue, 24 Nov 2026 00:10:01 +0000</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<ul>
+  <li>変換候補を選んでReturnを1回押したあとに、Spaceを押しても変換されないことがあったのを直しました。</li>
+  <li>変換してからBackspaceで全部消したあとや、テンキーの記号を打った直後に、Spaceで全角スペースが入ることがあったのを直しました。</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://yuiami.jp/downloads/hankaku/Hankaku-1.2.2.dmg" type="application/octet-stream" sparkle:edSignature="etnp0g/DpNM921kaMVJMym9DyvV/qCIdYyGo9CCqcVGUFYhn60eLy7X/T+tJLOPfVq9wb6obyL7o4it4kqajAA==" length="3143563" />
+    </item>
+    <item>
+      <title>1.2.1</title>
+      <pubDate>Mon, 23 Nov 2026 23:10:39 +0000</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<ul>
+  <li>未確定の文字をBackspaceで全部消したあとや、Shift+Returnで確定したあと、Escを2回押して取り消したあとなどに、Spaceで全角スペースが入ることがあったのを直しました。</li>
+  <li>テンキーで数字を打った直後や、かなキーで日本語に切り替えた直後に、Spaceで全角スペースが入ることがあったのを直しました。</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://yuiami.jp/downloads/hankaku/Hankaku-1.2.1.dmg" type="application/octet-stream" sparkle:edSignature="5aZr9wICFDJcG2czwEtcyTayPcrkESHMQPkvIyPQMynDlW9V7G9xZctr+o/bFX6ArZUqIqNIHNreUyyMUFq6BQ==" length="3137707" />
+    </item>
+    <item>
+      <title>1.2.0</title>
+      <pubDate>Tue, 20 Oct 2026 05:44:12 +0000</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<ul>
+  <li>メニューの「全角スペースをコピー」で、全角スペースをクリップボードへコピーできるようにしました。キーボードから全角スペースを入れられないときの代わりに使えます。</li>
+  <li>設定画面を広くし、上にアプリのアイコンを置きました。</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://yuiami.jp/downloads/hankaku/Hankaku-1.2.0.dmg" type="application/octet-stream" sparkle:edSignature="t/aoL3bJlAr7IHEyf72oDrzt91qxthNj+kcYbN0TPz0nKz3e5b/gJW1jRaFBWbVit5pg49vDlg6/Gyk+nm6rDA==" length="3132490" />
+    </item>
+    <item>
+      <title>1.1.0</title>
+      <pubDate>Tue, 20 Oct 2026 00:25:11 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<ul>
+  <li>Hankaku Spacerから名前を変えた、Hankakuとして最初の版です。</li>
+  <li>メニューバーのアイコンを、アプリアイコンと同じ形にしました。</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://yuiami.jp/downloads/hankaku/Hankaku-1.1.0.dmg" type="application/octet-stream" sparkle:edSignature="rfAGxnFjf4ZW+aPChEUAaJur68KHEO8gk/nypmXWMqxMFsLlEwWEIW+mrB6ZmnErBCV9UJBiBKxtfzntPEX9Bg==" length="3141080" />
+    </item>
+  </channel>
+</rss>

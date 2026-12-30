@@ -1,0 +1,11 @@
+# yuiami.jp/downloads/hankaku/の.htaccess。正本はhankakuリポジトリのrelease/htaccessで、
+# release/release.sh publishが上げる。サーバーで直接編集しない。
+#
+# appcast.xmlと最新版の固定名のDMGは、同じ名前のまま中身を差し替えるので、キャッシュさせない。
+# ロリポップ！アクセラレーターにこれが効くかは、初回のpublishでx-cacheを見て確かめる
+# （CLAUDE.mdの「公開」）。
+<IfModule mod_headers.c>
+  <FilesMatch "^(appcast\.xml|Hankaku\.dmg)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

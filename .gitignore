@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+
+# XcodeGenの生成物。project.ymlが唯一の正本なので追跡しない。
+# clone後は`xcodegen generate`で作る。
+# 追跡するとpbxprojを直接いじってproject.ymlの追従が漏れ、次のgenerateで
+# 変更が消える事故が起きる（regiawaで実際に起きた）。
+*.xcodeproj/
+*.xcworkspace/
+
+# Xcodeのビルド生成物・ユーザー固有データ
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Swift Package Manager
+# 注意: .xcodeprojを追跡しないため、XcodeプロジェクトのPackage.resolved
+# （.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/の中）も一緒に消える。
+# 依存の版を固定したいならproject.yml側で範囲を狭く指定すること。
+.build/
+.swiftpm/
+# Packages/は無視しない。ローカルパッケージの置き場として使う（bookmarkdownなど）。
+# 無視すると、新しいファイルがgit add -Aから黙って外れ、clone直後のビルドが壊れる。
+
+# Claude Codeのローカル設定（個人環境固有なので追跡しない）
+.claude/settings.local.json
+
+# superpowersのブレインストーミングのセッションファイル
+.superpowers/
+
+# 内部向けの文書は非公開のリポジトリ（ejointjp/internal-docs）に置き、リンクでつなぐ。
+# 末尾に/を付けるとリンクが除外されない
+/docs

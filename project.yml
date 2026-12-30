@@ -1,0 +1,140 @@
+# Hankaku — XcodeGenプロジェクト定義（macOS単一ターゲット）
+#
+# このファイルが唯一の正本。.xcodeprojは生成物でgit追跡しない。
+# 編集したら必ず`xcodegen generate`を実行する。
+# XcodeのBuild Settings / Infoタブを直接いじると、次のgenerateで消える。
+
+name: Hankaku
+
+options:
+  bundleIdPrefix: jp.yuiami
+  # 既定（ベース）言語。enにすると未対応言語が英語にフォールバックする。
+  developmentLanguage: ja
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+# 自動更新。版はexactVersionで固定する。.xcodeprojを追跡しないのでPackage.resolvedも
+# 残らず、範囲で指定するとclone直後に版が動くため。DependabotはXcodeGenのpackages:を
+# 見ないので、上げるときは手で書き換える。
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.0
+  # 設定画面の「アプリ情報」（自作の共有パッケージ。正本は~/Dev/app-about-kit）。
+  # 直したら版を上げて取り込む。手元で試すときだけ一時的に path: ../app-about-kit にする
+  AppAboutKit:
+    url: https://github.com/ejointjp/app-about-kit
+    exactVersion: 1.1.0
+
+# バージョンは必ずここ（settings.base）に置く。ターゲット側に書くと
+# ターゲットを増やしたときに同じ値が何箇所にも散り、片方だけ上げる事故が起きる。
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    # Swift 6言語モードでは並行性チェックが無条件にcompleteになる。
+    # SWIFT_STRICT_CONCURRENCYはSwift 5に戻したときのために明示しておく。
+    SWIFT_STRICT_CONCURRENCY: complete
+    # Xcode 26以降の新規アプリと同じ並行性の既定。既定の分離先（MainActor）は
+    # ターゲットごとに書く（テストターゲットに効かせるとコンパイルできなくなる）。
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    # 表示文字列はString Catalog（Localizable.xcstrings）で管理する
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    MARKETING_VERSION: "1.2.5"
+    CURRENT_PROJECT_VERSION: "10"
+    DEVELOPMENT_TEAM: JGK6W2S8P3
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: NO
+    # 公証（notarytool）に必須。
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  Hankaku:
+    type: application
+    platform: macOS
+    sources:
+      - path: Hankaku
+      # アプリアイコン（Icon Composerの.icon）。ディレクトリだが1ファイルとして扱う。
+      # type: fileを明示しないとグループとして展開され、Assets.carに焼き込まれない。
+      - path: AppIcon.icon
+        type: file
+        buildPhase: resources
+    dependencies:
+      - package: Sparkle
+      - package: AppAboutKit
+        product: AppAboutKit
+    info:
+      path: Hankaku/Info.plist
+      properties:
+        CFBundleName: Hankaku
+        CFBundleDisplayName: Hankaku
+        # バージョンはビルド設定を参照する。直値を書くとMARKETING_VERSIONの
+        # 変更が一切反映されない。
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSPrincipalClass: NSApplication
+        NSHumanReadableCopyright: "© 2026 YUIAMI Creative"
+        # アプリの分類。Finderで「アプリケーションのカテゴリ」でまとめたときなどに使う。
+        # 一覧: https://developer.apple.com/documentation/bundleresources/information-property-list/lsapplicationcategorytype
+        LSApplicationCategoryType: public.app-category.utilities
+        # メニューバー常駐アプリなのでDockにアイコンを出さない。
+        LSUIElement: true
+        # Sparkleの更新情報。yuiami.jpの配布フォルダに置く（release/release.sh publishが上げる）。
+        SUFeedURL: https://yuiami.jp/downloads/hankaku/appcast.xml
+        # Sparkleの署名鍵の公開鍵（generate_keys -pの出力）。秘密鍵はログインキーチェーンにある。
+        SUPublicEDKey: ir8+kGsyZLvWX9OaIhYJ3qqPICwSuU5LPS2zXBzrnVA=
+        # 既定と同じだが、送る情報を増やさない意図を明示する。
+        # SUEnableAutomaticChecksは書かない。2回目の起動で、自動で確認するかをSparkleが尋ねる。
+        SUEnableSystemProfiling: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: jp.yuiami.hankaku
+        # 何も書かないコードはメインで動く。メインの外で動かすものだけ
+        # @concurrent / nonisolatedを付ける（standards「Swift 6移行はMainActor既定分離で」）
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        # ビルド時にソースの表示文字列をString Catalogへ抽出する
+        SWIFT_EMIT_LOC_STRINGS: YES
+        ENABLE_PREVIEWS: YES
+        COMBINE_HIDPI_IMAGES: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # リポジトリ直下のAppIcon.icon（上のsourcesで取り込む）の名前。
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  HankakuTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Hankaku
+    settings:
+      base:
+        # テストバンドルのInfo.plistは自動生成で足りる。
+        # settings.baseでNOにしているのをここで打ち消さないと
+        # 「Cannot code sign because the target does not have an Info.plist」で
+        # テストがビルドできない。
+        GENERATE_INFOPLIST_FILE: YES
+        # XCTestCaseの継承initがnonisolatedなので、テストにMainActor既定分離を
+        # 入れるとコンパイルできない。テストクラス側に明示の@MainActorを付ける。
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        SWIFT_EMIT_LOC_STRINGS: NO
+
+# スキームは明示生成する。書かないとxcodegen generateのたびに
+# 共有スキームが消えてCIやxcodebuildから見えなくなる。
+schemes:
+  Hankaku:
+    build:
+      targets:
+        Hankaku: all
+        HankakuTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - HankakuTests
+    archive:
+      config: Release

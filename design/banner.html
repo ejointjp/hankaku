@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Hankakuのバナー</title>
+<!-- 1200×630のCSSピクセルで組み、design/render.shで2倍（2400×1260）のPNGに書き出す。 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=block">
+<style>
+  html,
+  body {
+    margin: 0;
+  }
+
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #141414;
+    color: #ffffff;
+    font-family: "Inter", "Hiragino Sans", sans-serif;
+  }
+
+  .brand {
+    position: absolute;
+    left: 72px;
+    top: 76px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  /* アイコンも黒地なので、細い縁で地と分ける。 */
+  .brand img {
+    width: 60px;
+    height: 60px;
+    filter: drop-shadow(0 0 1px #3a3a3a) drop-shadow(0 0 1px #3a3a3a);
+  }
+
+  .brand span {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .copy {
+    position: absolute;
+    left: 72px;
+    top: 240px;
+  }
+
+  .copy h1 {
+    margin: 0 0 22px;
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .copy .sub {
+    margin: 0;
+    font-size: 23px;
+    line-height: 1.7;
+    color: #bdbdbd;
+  }
+
+  .copy .note {
+    margin: 18px 0 0;
+    font-size: 21px;
+    color: #8a8a8a;
+  }
+
+  .compare {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    width: 552px;
+    padding: 40px;
+    border-radius: 24px;
+    background: #232323;
+  }
+
+  .label {
+    margin: 0 0 10px;
+    font-size: 19px;
+    color: #8a8a8a;
+  }
+
+  .line {
+    margin: 0;
+    font-size: 40px;
+    white-space: nowrap;
+  }
+
+  .line.before {
+    margin-bottom: 32px;
+    color: #cfcfcf;
+  }
+
+  /* 全角スペースの印。1字幅の破線の枠。 */
+  .fw {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 0.92em;
+    height: 0.92em;
+    margin: 0 0.04em;
+    vertical-align: -0.1em;
+    border: 2.5px dashed #ff9f0a;
+    border-radius: 5px;
+  }
+
+  /* 半角スペースの印。半字幅の␣。 */
+  .hw {
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    vertical-align: -0.14em;
+  }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <img src="appicon/appicon.png" alt="">
+    <span>Hankaku</span>
+  </div>
+
+  <div class="copy">
+    <h1>スペースは、<br>いつも半角。</h1>
+    <p class="sub">日本語入力中のスペースも半角に。</p>
+    <p class="note">macOS用メニューバーアプリ</p>
+  </div>
+
+  <div class="compare">
+    <p class="label">いつもの日本語入力</p>
+    <p class="line before">渋谷<span class="fw"></span>ランチ<span class="fw"></span>おすすめ</p>
+    <p class="label">Hankaku</p>
+    <p class="line">渋谷<svg class="hw" viewBox="0 0 50 100" aria-hidden="true"><path d="M10 62 V80 H40 V62" fill="none" stroke="#ff9f0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>ランチ<svg class="hw" viewBox="0 0 50 100" aria-hidden="true"><path d="M10 62 V80 H40 V62" fill="none" stroke="#ff9f0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>おすすめ</p>
+  </div>
+</body>
+</html>
